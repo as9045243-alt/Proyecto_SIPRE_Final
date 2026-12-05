@@ -60,7 +60,7 @@ Somos un equipo de 4 integrantes. Como indican las instrucciones de la actividad
 El recorrido completo de la página funciona así: **Inicio (`index.html`) → Iniciar sesión (`acceso.html`) o Registrarse (`registro.html`) → Panel o módulo según el rol → Navegación entre Inventario, Préstamos y Devoluciones → Cerrar sesión → Regreso a Inicio**. El diagrama completo está guardado en `docs/mapa-navegacion.pdf`.
 
 ```text
-sipre-web/
+sipre/
 ├── index.html                 # Pantalla principal de bienvenida
 ├── acceso.html                # Pantalla para iniciar sesión
 ├── registro.html              # Pantalla para crear cuenta nueva
@@ -78,9 +78,6 @@ sipre-web/
 │   └── estudiante.js          # Funciones del Estudiante (límite de 1 préstamo)
 ├── imagenes/
 │   └── logoSIPRE.png          # Logo del sistema
-├── docs/
-│   ├── mapa-navegacion.pdf    # Diagrama de cómo se conectan las pantallas
-│   └── evidencias-responsive/ # Capturas en celular, tablet y computadora
 └── README.md                  # Este archivo de explicación
 ```
 
