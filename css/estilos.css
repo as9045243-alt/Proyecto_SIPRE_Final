@@ -1,0 +1,186 @@
+/* PALETA INSTITUCIONAL SIPRE */
+:root {
+    --color-principal: #107C70;
+    --color-principal-oscuro: #0b5e54;
+    --fondo-menta: #D0F2EB;
+    --blanco: #FFFFFF;
+    --fondo-app: #F5F9F8;
+    --alerta-texto: #E53935;
+    --hover-menu: rgba(255, 255, 255, 0.14);
+}
+
+/* ESTILOS GENERALES */
+body {
+    background-color: var(--fondo-app);
+    color: var(--color-principal);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.barra-sipre {
+    background-color: var(--color-principal);
+    color: var(--blanco);
+}
+
+.barra-sipre .navbar-brand,
+.barra-sipre .nav-link {
+    color: var(--blanco);
+}
+
+/* CONTENEDORES Y FORMULARIOS */
+.caja-menta {
+    background-color: var(--fondo-menta);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(16, 124, 112, 0.12);
+}
+
+.campo-sipre {
+    background-color: var(--fondo-menta);
+    border: 1px solid rgba(16, 124, 112, 0.25);
+    border-radius: 8px;
+    color: var(--color-principal);
+    min-height: 44px;
+}
+
+.caja-menta .campo-sipre {
+    background-color: rgba(255, 255, 255, 0.78);
+}
+
+.campo-sipre:focus {
+    border-color: var(--color-principal);
+    box-shadow: 0 0 0 0.2rem rgba(16, 124, 112, 0.2);
+    color: var(--color-principal);
+}
+
+.btn-sipre {
+    background-color: var(--color-principal);
+    color: var(--blanco);
+    border: none;
+    border-radius: 30px;
+    padding: 10px 28px;
+    min-height: 44px;
+    font-weight: 500;
+}
+
+.btn-sipre:hover,
+.btn-sipre:focus {
+    background-color: var(--color-principal-oscuro);
+    color: var(--blanco);
+}
+
+.btn-sipre-outline {
+    border: 2px solid var(--color-principal);
+    color: var(--color-principal);
+    background-color: transparent;
+    border-radius: 30px;
+    padding: 10px 26px;
+    min-height: 44px;
+    font-weight: 500;
+}
+
+.btn-sipre-outline:hover {
+    background-color: var(--color-principal);
+    color: var(--blanco);
+}
+
+/* NAVEGACION LATERAL Y CONTENIDO INTERNO */
+.layout-interno {
+    flex: 1;
+    display: flex;
+}
+
+.barra-lateral {
+    width: 245px;
+    min-width: 245px;
+    background-color: var(--color-principal);
+    color: var(--blanco);
+}
+
+.menu-sipre .nav-link {
+    color: var(--blanco);
+    padding: 14px 22px;
+    min-height: 44px;
+    border-left: 5px solid transparent;
+}
+
+.menu-sipre .nav-link:hover,
+.menu-sipre .nav-link.activo {
+    background-color: var(--hover-menu);
+    border-left-color: var(--fondo-menta);
+    font-weight: 600;
+}
+
+.contenido-interno {
+    flex: 1;
+    background-color: var(--blanco);
+    min-width: 0;
+}
+
+.titulo-vista {
+    color: var(--color-principal);
+    font-size: 1.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* TARJETAS Y TABLAS */
+.tarjeta-metrica {
+    background-color: var(--fondo-menta);
+    border-radius: 12px;
+    padding: 22px;
+    height: 100%;
+}
+
+.tarjeta-metrica .numero-metrica {
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.tarjeta-metrica.alerta-vencidos {
+    color: var(--alerta-texto);
+}
+
+.tabla-sipre {
+    border: 2px solid var(--fondo-menta);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tabla-sipre thead th {
+    background-color: var(--fondo-menta);
+    color: var(--color-principal);
+    border-bottom: 2px solid var(--fondo-menta);
+    font-weight: 600;
+}
+
+.tabla-sipre tbody td {
+    vertical-align: middle;
+    border-color: var(--fondo-menta);
+    color: var(--color-principal);
+}
+
+.tabla-encabezado-oscuro thead th {
+    background-color: var(--color-principal);
+    color: var(--blanco);
+}
+
+.caja-preview-equipo {
+    background-color: var(--fondo-menta);
+    border-radius: 12px;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.pie-sipre {
+    background-color: var(--color-principal);
+    color: var(--blanco);
+    font-size: 0.9rem;
+}
