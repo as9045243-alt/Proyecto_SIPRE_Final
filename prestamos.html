@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPRE - Préstamos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script>
+        const s = JSON.parse(sessionStorage.getItem('sesionActiva'));
+        if (!s) window.location.href = 'acceso.html';
+        if (s && s.rol == 'Encargado') window.location.href = 'inventario.html';
+    </script>
+</head>
+<body>
+    <header>
+        <nav class="navbar barra-sipre px-3 py-2">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMovil" aria-controls="menuMovil" aria-label="Abrir navegación">
+                        <i class="bi bi-list fs-4"></i>
+                    </button>
+                    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold mb-0" href="prestamos.html">
+                        <img src="imagenes/logoSIPRE.png" alt="Logo SIPRE" width="32" height="32">
+                        <span>SIPRE</span>
+                    </a>
+                </div>
+                <div class="d-flex align-items-center gap-3 text-white">
+                    <span class="small d-none d-sm-inline">Usuario: <strong id="infoUsuarioActivo">Cargando...</strong></span>
+                    <i class="bi bi-person-circle fs-4"></i>
+                    <button type="button" class="btn btn-sm btn-outline-light" onclick="cerrarSesion()" title="Cerrar sesión">
+                        <i class="bi bi-box-arrow-right"></i> <span class="d-none d-md-inline">Salir</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="offcanvas offcanvas-start barra-sipre text-white" tabindex="-1" id="menuMovil" aria-labelledby="menuMovilLabel">
+        <div class="offcanvas-header">
+            <h2 class="offcanvas-title h5 fw-bold" id="menuMovilLabel">
+                <img src="imagenes/logoSIPRE.png" alt="Logo SIPRE" width="28" class="me-2">SIPRE
+            </h2>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <ul class="nav flex-column menu-sipre">
+                <li class="nav-item menu-rol-admin"><a href="panel.html" class="nav-link"><i class="bi bi-speedometer2 me-2"></i>Panel de control</a></li>
+                <li class="nav-item menu-rol-inventario"><a href="inventario.html" class="nav-link"><i class="bi bi-box-seam me-2"></i>Inventario</a></li>
+                <li class="nav-item menu-rol-prestamos"><a href="prestamos.html" class="nav-link activo"><i class="bi bi-arrow-left-right me-2"></i>Préstamos</a></li>
+                <li class="nav-item menu-rol-admin"><a href="devoluciones.html" class="nav-link"><i class="bi bi-arrow-return-left me-2"></i>Devoluciones</a></li>
+                <li class="nav-item mt-3 border-top border-light border-opacity-25">
+                    <button type="button" class="nav-link btn text-start w-100" onclick="cerrarSesion()">
+                        <i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="layout-interno">
+        <aside class="barra-lateral d-none d-lg-flex flex-column py-3">
+            <nav aria-label="Menú principal">
+                <ul class="nav flex-column menu-sipre">
+                    <li class="nav-item menu-rol-admin"><a href="panel.html" class="nav-link"><i class="bi bi-speedometer2 me-2"></i>Panel de control</a></li>
+                    <li class="nav-item menu-rol-inventario"><a href="inventario.html" class="nav-link"><i class="bi bi-box-seam me-2"></i>Inventario</a></li>
+                    <li class="nav-item menu-rol-prestamos"><a href="prestamos.html" class="nav-link activo"><i class="bi bi-arrow-left-right me-2"></i>Préstamos</a></li>
+                    <li class="nav-item menu-rol-admin"><a href="devoluciones.html" class="nav-link"><i class="bi bi-arrow-return-left me-2"></i>Devoluciones</a></li>
+                    <li class="nav-item mt-4 border-top border-light border-opacity-25">
+                        <button type="button" class="nav-link btn text-start w-100" onclick="cerrarSesion()">
+                            <i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="contenido-interno p-3 p-md-4 p-lg-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h1 id="tituloVistaPrestamos" class="titulo-vista mb-0">Solicitud de Préstamo</h1>
+                <div id="badgeLimiteRol" class="caja-menta px-3 py-2 fw-semibold small">
+                    Cupo disponible: --
+                </div>
+            </div>
+
+            <div id="alertaPrestamo" class="alert d-none" role="alert"></div>
+
+            <section class="row g-4 align-items-start mb-5">
+                <div class="col-12 col-lg-6">
+                    <form id="formPrestamo">
+                        <div class="mb-3">
+                            <label for="matriculaPrestamo" class="form-label fw-medium">Matrícula o número de empleado</label>
+                            <input type="text" id="matriculaPrestamo" class="form-control campo-sipre" placeholder="Folio o Matrícula (ej. 23004455)" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="selectEquipoPrestamo" class="form-label fw-medium">Equipo o material del inventario</label>
+                            <select id="selectEquipoPrestamo" class="form-select campo-sipre" required></select>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-12 col-sm-5">
+                                <label for="cantidadPrestamo" class="form-label fw-medium">Cantidad</label>
+                                <input type="number" id="cantidadPrestamo" class="form-control campo-sipre" min="1" max="1" value="1" required>
+                            </div>
+                            <div class="col-12 col-sm-7">
+                                <label for="fechaPrestamo" class="form-label fw-medium">Fecha de devolución</label>
+                                <input type="date" id="fechaPrestamo" class="form-control campo-sipre" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btnConfirmarPrestamo" class="btn btn-sipre">Confirmar préstamo</button>
+                    </form>
+                </div>
+
+                <aside class="col-12 col-lg-6 text-center">
+                    <p id="vistaNombre" class="fw-semibold mb-2">Nombre de artículo</p>
+                    <div class="caja-preview-equipo mb-3">
+                        <i class="bi bi-box-seam fs-1 mb-2"></i>
+                        <p id="vistaCategoria" class="small mb-0">Selecciona un equipo del catálogo</p>
+                    </div>
+                    <div id="vistaDisponibles" class="p-2 rounded fw-medium" style="background-color: var(--fondo-menta);">
+                        Disponibles: --/--
+                    </div>
+                </aside>
+            </section>
+
+            <section>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h2 id="tituloTablaPrestamos" class="h5 fw-semibold mb-0">Historial de préstamos registrados</h2>
+                    <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3 solo-admin" onclick="eliminarTodosPrestamos()">
+                        <i class="bi bi-trash3 me-1"></i> Eliminar todos
+                    </button>
+                </div>
+                <div class="table-responsive tabla-sipre">
+                    <table class="table mb-0 text-center">
+                        <thead>
+                            <tr>
+                                <th>Matrícula</th>
+                                <th>Solicitante</th>
+                                <th>Equipo</th>
+                                <th>Cant.</th>
+                                <th>Fecha límite</th>
+                                <th>Estado</th>
+                                <th class="solo-admin">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaPrestamosBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="pie-sipre text-center py-2">
+        <small>SIPRE — Sistema de Préstamos Escolares | UTL</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/encargado.js"></script>
+    <script src="js/docente.js"></script>
+    <script src="js/estudiante.js"></script>
+</body>
+</html>
