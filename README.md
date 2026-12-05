@@ -4,8 +4,8 @@
 **Institución:** Universidad Tecnológica de León (UTL)  
 **Actividad:** Actividad Colaborativa 3B — Prototipo web navegable y responsivo (Front-End)  
 
-* **Repositorio en GitHub:** https://github.com/ArathRochaAmaro/sipre-web
-* **Página publicada (GitHub Pages):** https://arathrochaamaro.github.io/sipre-web/
+* **Repositorio en GitHub:** https://github.com/as9045243-alt/Proyecto_SIPRE_Final
+* **Página publicada (GitHub Pages):** https://as9045243-alt.github.io/Proyecto_SIPRE_Final/index.html
 
 ---
 
@@ -30,10 +30,10 @@ Somos un equipo de 4 integrantes. Como indican las instrucciones de la actividad
 
 | Integrante | Rol en el equipo | Rama en GitHub | ¿Qué parte hizo? |
 | :--- | :--- | :--- | :--- |
-| **Arath Emiliano Rocha Amaro** | 1. Coordinador y gestor del repositorio | `main` y `rama-arath` | Creó el repositorio, organizó las ramas, revisó y unió los cambios (*Pull Requests*), publicó la página en GitHub Pages y programó `panel.html`, `inventario.html`, `js/app.js`, `js/admin.js` y este `README.md`. |
+| **Solorio Garibay Angel** | 1. Coordinador y gestor del repositorio | `main` y `rama-arath` | Creó el repositorio, organizó las ramas, revisó y unió los cambios (*Pull Requests*), publicó la página en GitHub Pages y programó `panel.html`, `inventario.html`, `js/app.js`, `js/admin.js` y este `README.md`. |
 | **Karen Moreno** | 2. Diseñadora UX/UI | `rama-karen` | Definió los colores, letras y estilos generales en `css/estilos.css`, cuidó que el menú y pie de página fueran iguales en todas las pantallas y armó `devoluciones.html`. |
 | **Alan Uriel** | 3. Desarrollador Front-End 1 (acceso) | `rama-alan` | Programó las pantallas públicas (`index.html`, `acceso.html` y `registro.html`), las validaciones de los formularios y el archivo `js/encargado.js`. |
-| **Angel Solorio** | 4 y 5. Desarrollador Front-End 2 (módulos) y QA responsivo | `rama-solorio` | Programó `prestamos.html` junto con las reglas de `js/docente.js` y `js/estudiante.js`, revisó que no hubiera errores en celular/tablet y guardó las evidencias en `docs/`. |
+| **Arath Emiliano Rocha Amaro** | 4 y 5. Desarrollador Front-End 2 (módulos) y QA responsivo | `rama-solorio` | Programó `prestamos.html` junto con las reglas de `js/docente.js` y `js/estudiante.js`, revisó que no hubiera errores en celular/tablet y guardó las evidencias en `docs/`. |
 
 ---
 
